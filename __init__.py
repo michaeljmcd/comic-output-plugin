@@ -9,14 +9,12 @@ class ComicOutputPlugin(OutputFormatPlugin):
     description = 'Extracts images from an ebook and creates a CBZ comic archive from them.'
     supported_platforms = ['windows', 'osx', 'linux']
     author = 'Michael McDermott'
-    version = (1, 0, 1)
+    version = (1, 0, 2)
 
     file_type = 'cbz'
 
     def convert(self, oeb_book, output_path, input_plugin, opts, log):
         from calibre.utils import zipfile
-        from templite import Templite
-        from lxml import etree
 
         image_types = ['image/jpeg', 'image/png']
 
